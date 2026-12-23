@@ -1,0 +1,70 @@
+{
+ "firma": {
+  "nazwa": "BumaCompany",
+  "telefon": "",
+  "email": "",
+  "adres": "",
+  "obszar": "",
+  "godziny": "",
+  "nip": "",
+  "facebook": "",
+  "instagram": ""
+ },
+ "realizacje": [],
+ "teksty": {
+  "film.0.tytul": "Stawiamy z drewna",
+  "film.0.tekst": "Altany, wiaty, tarasy, domki i więźby. Przewijaj, a z tych stosów belek powstanie altana.",
+  "film.1.tytul": "Słupy stoją na stali, nie w ziemi",
+  "film.1.tekst": "Każdy słup opiera się na metalowej stopie nad betonem. Spód drewna wysycha po deszczu, zamiast gnić.",
+  "film.2.tytul": "Miecze trzymają kąt prosty",
+  "film.2.tekst": "Ukośne belki między słupem a płatwią. Bez nich rama kołysałaby się przy każdym mocniejszym wietrze.",
+  "film.3.tytul": "Krokwie rysują dach",
+  "film.3.tekst": "Spotykają się parami w kalenicy. Od ich rozstawu i przekroju zależy, ile śniegu dach uniesie.",
+  "film.4.tytul": "Deski, potem gont",
+  "film.4.tekst": "Rząd po rzędzie od okapu w górę. Każdy następny zachodzi na poprzedni, więc woda ma tylko jedną drogę.",
+  "film.5.tytul": "Podłoga, balustrada, stół",
+  "film.5.tekst": "Między deskami zostają szczeliny. Drewno pracuje przez cały rok i musi mieć na to miejsce.",
+  "film.6.tytul": "Można siadać",
+  "film.6.tekst": "Na filmie mija jeden dzień. Prawdziwa budowa trwa dłużej, a termin ustalamy przed startem.",
+  "oferta.tytul": "Co budujemy",
+  "oferta.tekst": "Wybierz konstrukcję, ustaw wymiary i obróć ją palcem lub myszą. Model składa się z tych samych belek, które potem trzeba przyciąć.",
+  "zlacza.tytul": "Tak łączy się belki",
+  "zlacza.tekst": "Złącze ciesielskie przenosi siłę drewnem o drewno. Rozsuń je i zobacz, co chowa się w środku.",
+  "praca.tytul": "Od telefonu do odbioru",
+  "praca.1.tytul": "Rozmowa",
+  "praca.1.tekst": "Mówisz, co ma stanąć, gdzie i po co. Projekt z konfiguratora albo szkic na kartce w zupełności wystarczy.",
+  "praca.2.tytul": "Pomiar na miejscu",
+  "praca.2.tekst": "Sprawdzamy grunt, spadki, dojazd i odległość od granicy działki.",
+  "praca.3.tytul": "Projekt i wycena",
+  "praca.3.tekst": "Dostajesz rysunek, listę materiału, cenę i termin. Dopiero wtedy decydujesz.",
+  "praca.4.tytul": "Cięcie i impregnacja",
+  "praca.4.tekst": "Belki docinamy i zabezpieczamy przed montażem, także na końcach i w złączach.",
+  "praca.5.tytul": "Montaż i odbiór",
+  "praca.5.tekst": "Stawiamy konstrukcję, sprzątamy i przechodzimy ją razem z Tobą, zanim uznamy pracę za skończoną.",
+  "pytania.tytul": "Zanim zadzwonisz",
+  "kontakt.tytul": "Opowiedz, co ma stanąć",
+  "kontakt.tekst": "Im więcej wiemy o miejscu i wymiarach, tym konkretniej odpowiemy."
+ },
+ "faq": [
+  {
+   "p": "Czy na altanę potrzebuję pozwolenia?",
+   "o": "To zależy od powierzchni, wysokości i miejsca na działce, a przepisy się zmieniają. Przed budową sprawdź to w starostwie lub urzędzie miasta. Potrzebne wymiary i rysunek dostaniesz od nas."
+  },
+  {
+   "p": "Jakie drewno wybrać?",
+   "o": "Na konstrukcje zwykle świerk lub sosnę, najlepiej suszone komorowo i strugane. Modrzew jest trwalszy na deszczu i droższy, dlatego często trafia tylko na taras i elewację."
+  },
+  {
+   "p": "Czy drewno trzeba potem malować?",
+   "o": "Tak, odsłonięte powierzchnie co kilka lat wymagają odświeżenia. Jak często, zależy od słońca, deszczu i rodzaju powłoki. Niezabezpieczone drewno szarzeje, a miejsca, w których stoi woda, zaczynają gnić."
+  },
+  {
+   "p": "Kiedy najlepiej zacząć?",
+   "o": "Rozmowę i projekt można zrobić o każdej porze roku. Fundamentów nie wylewa się w zmarznięty grunt, więc termin montażu ustala się pod pogodę."
+  },
+  {
+   "p": "Co muszę przygotować?",
+   "o": "Dojazd dla samochodu z materiałem, dostęp do prądu i miejsce na stos drewna. Resztę omówimy przy pomiarze."
+  }
+ ]
+}

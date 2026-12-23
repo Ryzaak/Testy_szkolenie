@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BumaCompany – altany, wiaty, domki szkieletowe i więźby z drewna</title>
+<meta name="description" content="Budujemy altany, wiaty, tarasy, pergole, domki szkieletowe i więźby dachowe. Ustaw wymiary w konfiguratorze 3D i wyślij zapytanie.">
+<!-- Usuń poniższą linię po uruchomieniu strony na docelowej domenie -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9db9cd">
+<meta property="og:title" content="BumaCompany – konstrukcje drewniane">
+<meta property="og:description" content="Zobacz, jak ze stosu belek powstaje altana, i zaprojektuj swoją w 3D.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/ikona.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<a class="skok" href="#budujemy">Przejdź do oferty</a>
+<header class="gora" id="gora">
+  <a class="znak" href="#film" data-firma="nazwa">BumaCompany</a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Główne">
+    <a href="#budujemy">Co budujemy</a><a href="#zlacza">Złącza</a><a href="#praca">Jak pracujemy</a><a href="#realizacje" data-tylko="realizacje" hidden>Realizacje</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+<main>
+<section class="film" id="film" aria-label="Budowa altany krok po kroku">
+  <div class="kadr">
+    <canvas id="scena" aria-hidden="true"></canvas>
+    <div class="sceny">
+      <article class="s s0" data-od="-1" data-do=".095">
+        <h1 data-t="film.0.tytul">Stawiamy z drewna</h1>
+        <p data-t="film.0.tekst">Altany, wiaty, tarasy, domki i więźby. Przewijaj, a z tych stosów belek powstanie altana.</p>
+        <div class="akcje"><button class="deska" id="graj" type="button">Odtwórz budowę</button><a class="link" href="#budujemy">Zaprojektuj swoją</a></div>
+      </article>
+      <article class="s" data-od=".125" data-do=".255"><h2 data-t="film.1.tytul">Słupy stoją na stali, nie w ziemi</h2><p data-t="film.1.tekst">Każdy słup opiera się na metalowej stopie nad betonem. Spód drewna wysycha po deszczu, zamiast gnić.</p></article>
+      <article class="s" data-od=".28" data-do=".425"><h2 data-t="film.2.tytul">Miecze trzymają kąt prosty</h2><p data-t="film.2.tekst">Ukośne belki między słupem a płatwią. Bez nich rama kołysałaby się przy każdym mocniejszym wietrze.</p></article>
+      <article class="s" data-od=".45" data-do=".56"><h2 data-t="film.3.tytul">Krokwie rysują dach</h2><p data-t="film.3.tekst">Spotykają się parami w kalenicy. Od ich rozstawu i przekroju zależy, ile śniegu dach uniesie.</p></article>
+      <article class="s" data-od=".585" data-do=".705"><h2 data-t="film.4.tytul">Deski, potem gont</h2><p data-t="film.4.tekst">Rząd po rzędzie od okapu w górę. Każdy następny zachodzi na poprzedni, więc woda ma tylko jedną drogę.</p></article>
+      <article class="s" data-od=".73" data-do=".84"><h2 data-t="film.5.tytul">Podłoga, balustrada, stół</h2><p data-t="film.5.tekst">Między deskami zostają szczeliny. Drewno pracuje przez cały rok i musi mieć na to miejsce.</p></article>
+      <article class="s" data-od=".885" data-do="2"><h2 data-t="film.6.tytul">Można siadać</h2><p data-t="film.6.tekst">Na filmie mija jeden dzień. Prawdziwa budowa trwa dłużej, a termin ustalamy przed startem.</p><div class="akcje"><a class="deska" href="#budujemy">Zaprojektuj swoją</a></div></article>
+    </div>
+    <div class="miarka" id="miarka" aria-hidden="true"><b id="zegar">5:40</b><div class="skala"><i id="wsk"></i></div></div>
+  </div>
+</section>
+
+<section class="budujemy" id="budujemy">
+  <div class="tyt"><h2 data-t="oferta.tytul">Co budujemy</h2><p data-t="oferta.tekst">Wybierz konstrukcję, ustaw wymiary i obróć ją palcem lub myszą. Model składa się z tych samych belek, które potem trzeba przyciąć.</p></div>
+  <div class="warsztat">
+    <div class="typy" role="group" aria-label="Rodzaj konstrukcji">
+      <button type="button" data-typ="altana" aria-pressed="true">Altana</button>
+      <button type="button" data-typ="wiata" aria-pressed="false">Wiata</button>
+      <button type="button" data-typ="pergola" aria-pressed="false">Taras z pergolą</button>
+      <button type="button" data-typ="domek" aria-pressed="false">Domek szkieletowy</button>
+      <button type="button" data-typ="wiezba" aria-pressed="false">Więźba dachowa</button>
+      <a href="#kontakt" id="inne">Coś innego</a>
+    </div>
+    <div class="podglad"><canvas id="model" role="img" aria-label="Model 3D wybranej konstrukcji"></canvas></div>
+    <form class="ustaw" id="ustaw" onsubmit="return false">
+      <p class="opis" id="opis" aria-live="polite"></p>
+      <label>Długość <output id="oL"></output><input type="range" id="L" step=".1"></label>
+      <label>Szerokość <output id="oW"></output><input type="range" id="W" step=".1"></label>
+      <label>Wysokość do okapu <output id="oH"></output><input type="range" id="H" step=".05"></label>
+      <div class="przel"><label><input type="checkbox" id="dach" checked> <span id="nDach">Pokrycie dachu</span></label><label id="lPod"><input type="checkbox" id="podloga" checked> Podłoga z desek</label></div>
+      <fieldset class="kolory"><legend>Wykończenie drewna</legend>
+        <label><input type="radio" name="kolor" value="swierk" checked><i style="background:#e9b877"></i>Naturalne</label>
+        <label><input type="radio" name="kolor" value="miod"><i style="background:#c98540"></i>Miód</label>
+        <label><input type="radio" name="kolor" value="orzech"><i style="background:#7d5133"></i>Orzech</label>
+        <label><input type="radio" name="kolor" value="grafit"><i style="background:#5b5f61"></i>Grafit</label>
+      </fieldset>
+      <dl class="wynik"><div><dt>Powierzchnia</dt><dd id="wP"></dd></div><div><dt>Drewno</dt><dd id="wV"></dd></div><div><dt>Elementy</dt><dd id="wN"></dd></div></dl>
+      <button class="deska" type="button" id="wyslijProjekt">Zapytaj o ten projekt</button>
+      <p class="drobne">Ilości liczone z modelu, orientacyjnie. Przekroje do budowy dobieramy po obliczeniach.</p>
+    </form>
+  </div>
+</section>
+
+<section class="zlacza" id="zlacza">
+  <div class="tyt"><h2 data-t="zlacza.tytul">Tak łączy się belki</h2><p data-t="zlacza.tekst">Złącze ciesielskie przenosi siłę drewnem o drewno. Rozsuń je i zobacz, co chowa się w środku.</p></div>
+  <canvas id="zlacze" role="img" aria-label="Model 3D złącza ciesielskiego"></canvas>
+  <div class="zl-panel">
+    <div class="zl-typy" role="group" aria-label="Rodzaj złącza">
+      <button type="button" data-zl="czop" aria-pressed="true">Czop i gniazdo</button>
+      <button type="button" data-zl="ogon" aria-pressed="false">Jaskółczy ogon</button>
+      <button type="button" data-zl="zamek" aria-pressed="false">Nakładka krzyżowa</button>
+    </div>
+    <p id="zlOpis" aria-live="polite"></p>
+    <label class="rozsun">Rozsuń złącze<input type="range" id="roz" min="0" max="100" value="100"></label>
+  </div>
+</section>
+
+<section class="praca" id="praca">
+  <div class="tyt"><h2 data-t="praca.tytul">Od telefonu do odbioru</h2></div>
+  <ol>
+    <li><h3 data-t="praca.1.tytul">Rozmowa</h3><p data-t="praca.1.tekst">Mówisz, co ma stanąć, gdzie i po co. Projekt z konfiguratora albo szkic na kartce w zupełności wystarczy.</p></li>
+    <li><h3 data-t="praca.2.tytul">Pomiar na miejscu</h3><p data-t="praca.2.tekst">Sprawdzamy grunt, spadki, dojazd i odległość od granicy działki.</p></li>
+    <li><h3 data-t="praca.3.tytul">Projekt i wycena</h3><p data-t="praca.3.tekst">Dostajesz rysunek, listę materiału, cenę i termin. Dopiero wtedy decydujesz.</p></li>
+    <li><h3 data-t="praca.4.tytul">Cięcie i impregnacja</h3><p data-t="praca.4.tekst">Belki docinamy i zabezpieczamy przed montażem, także na końcach i w złączach.</p></li>
+    <li><h3 data-t="praca.5.tytul">Montaż i odbiór</h3><p data-t="praca.5.tekst">Stawiamy konstrukcję, sprzątamy i przechodzimy ją razem z Tobą, zanim uznamy pracę za skończoną.</p></li>
+  </ol>
+</section>
+
+<section class="realizacje" id="realizacje" data-tylko="realizacje" hidden>
+  <div class="tyt"><h2>Realizacje</h2></div><div class="galeria" id="galeria"></div>
+</section>
+<dialog id="lupa"><button type="button" class="link" data-zamknij>Zamknij</button><img alt=""><p></p></dialog>
+
+<section class="pytania" id="pytania">
+  <div class="tyt"><h2 data-t="pytania.tytul">Zanim zadzwonisz</h2></div>
+  <div id="faq"><!--FAQ--></div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="kon-l">
+    <h2 data-t="kontakt.tytul">Opowiedz, co ma stanąć</h2>
+    <p data-t="kontakt.tekst">Im więcej wiemy o miejscu i wymiarach, tym konkretniej odpowiemy.</p>
+    <address id="adres"></address>
+  </div>
+  <form id="formularz" action="api/kontakt.php" method="post" novalidate>
+    <div class="projekt" id="projekt" hidden><p></p><button type="button" class="link" id="usunProjekt">Usuń projekt</button></div>
+    <input type="hidden" name="projekt" id="projektPole">
+    <label>Imię i nazwisko<input name="imie" autocomplete="name" required maxlength="80"></label>
+    <div class="dwa"><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="120"></label><label>Telefon (niewymagany)<input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label></div>
+    <label>Miejscowość budowy<input name="miejsce" maxlength="100" autocomplete="address-level2"></label>
+    <label>Wiadomość<textarea name="wiadomosc" rows="5" required maxlength="4000"></textarea></label>
+    <label class="miod" aria-hidden="true">Strona www<input name="strona" tabindex="-1" autocomplete="off"></label>
+    <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>Zapoznałem się z <a href="polityka-prywatnosci.html">polityką prywatności</a> i chcę dostać odpowiedź na zapytanie.</span></label>
+    <button class="deska" type="submit">Wyślij zapytanie</button>
+    <p class="stan" id="stan" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span data-firma="nazwa">BumaCompany</span><span id="stopDane"></span><nav aria-label="Stopka"><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="panel/klient.php">Panel klienta</a><a href="panel/">Logowanie</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+import * as es from 'esbuild'; import fs from 'node:fs';
+const out = process.argv[2] || '..', F = 'node_modules/@fontsource-variable/archivo/files/';
+fs.rmSync(out + '/assets/js', { recursive: true, force: true }); fs.mkdirSync(out + '/assets/fonts', { recursive: true }); fs.mkdirSync(out + '/assets/img', { recursive: true }); fs.mkdirSync(out + '/dane', { recursive: true });
+await es.build({ entryPoints: ['src/app.js'], bundle: true, minify: true, splitting: true, format: 'esm', target: 'es2022', outdir: out + '/assets', chunkNames: 'js/[name]-[hash]', legalComments: 'eof' });
+await es.build({ entryPoints: ['src/style.css'], minify: true, outdir: out + '/assets', external: ['*.woff2', '*.jpg'], bundle: true });
+for (const f of ['archivo-latin-standard-normal.woff2', 'archivo-latin-ext-standard-normal.woff2']) fs.copyFileSync(F + f, out + '/assets/fonts/' + f);
+const faq = JSON.parse(fs.readFileSync('src/faq.json')); let h = fs.readFileSync('src/index.html', 'utf8');
+h = h.replace('<!--FAQ-->', faq.map(q => `<details><summary>${q.p}</summary><p>${q.o}</p></details>`).join('\n')); fs.writeFileSync(out + '/index.html', h);
+const teksty = {}; for (const m of h.matchAll(/data-t="([^"]+)">([^<]+)</g)) teksty[m[1]] = m[2];
+const S = out + '/dane/strona.json'; const st = fs.existsSync(S) ? JSON.parse(fs.readFileSync(S)) : { firma: { nazwa: 'BumaCompany', telefon: '', email: '', adres: '', obszar: '', godziny: '', nip: '', facebook: '', instagram: '' }, realizacje: [] };
+fs.writeFileSync(S, JSON.stringify({ ...st, teksty: { ...teksty, ...(st.teksty || {}) }, faq: st.faq || faq }, null, 1));
+console.log('ok', Object.keys(teksty).length);

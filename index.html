@@ -1,171 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Testy – nauka</title>
-<style>
-  :root {
-    --bg: #f4f6f9; --card: #ffffff; --ink: #1f2430; --muted: #6b7280; --line: #e2e6ec;
-    --accent: #3b5bdb; --accent-bg: #e8edff;
-    --ok: #2b8a57; --ok-bg: #e7f5ee; --bad: #c92a2a; --bad-bg: #fdeceb;
-    --warn: #9a6200; --warn-bg: #fff4dc; --pres: #7048e8; --pres-bg: #f0ebff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12141a; --card: #1b1e26; --ink: #e6e8ee; --muted: #9aa0ab; --line: #2b303b;
-      --accent: #8ea6ff; --accent-bg: #222b4a;
-      --ok: #6fcf97; --ok-bg: #16301f; --bad: #ff8f8f; --bad-bg: #3a1d1f;
-      --warn: #f5c56b; --warn-bg: #362c15; --pres: #b9a3ff; --pres-bg: #2c2448;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  h1 { font-size: 22px; margin: 0; }
-  h1 small { font-size: 15px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-  button { font: inherit; cursor: pointer; }
-  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink);
-         padding: 8px 14px; border-radius: 8px; }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
-  .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
-
-  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 20px; }
-  .tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
-         border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-         padding: 10px 14px; border-radius: 12px; transition: border-color .15s, background .15s, transform .15s; }
-  .tab:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .tab .kod { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
-  .tab .nazwa { font-size: 14px; line-height: 1.3; color: var(--muted); }
-  .tab.on { background: var(--accent); border-color: var(--accent); }
-  .tab.on .kod, .tab.on .nazwa { color: var(--bg); }
-  /* zakładki egzaminacyjne – szersze i wyróżnione kolorem */
-  .tab.ex { grid-column: span 2; border: 2px solid var(--warn); background: var(--warn-bg); padding: 14px 16px;
-            box-shadow: 0 2px 8px rgba(154, 98, 0, .18); }
-  .tab.ex .kod { font-size: 16px; color: var(--warn); }
-  .tab.ex .nazwa { font-size: 14px; color: var(--ink); }
-  .tab.ex:hover { border-color: var(--warn); }
-  .tab.ex.on { background: var(--warn); border-color: var(--warn); }
-  .tab.ex.on .kod, .tab.ex.on .nazwa { color: var(--bg); }
-  @media (max-width: 360px) { .tab.ex { grid-column: 1 / -1; } }
-  .tabs.ex-row { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
-  .tabs.ex-row .tab.ex { grid-column: auto; }
-  @media (max-width: 520px) { .tabs.ex-row { grid-template-columns: 1fr; } }
-  details.inne { margin-bottom: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-  details.inne summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
-  details.inne summary small { font-weight: 400; color: var(--accent); margin-left: 6px; }
-  details.inne .tabs { margin: 0; padding: 0 12px 12px; }
-  .akcje { display: flex; gap: 8px; flex-wrap: wrap; }
-  .wynik { margin-bottom: 14px; border: 2px solid var(--accent); }
-  .wynik h2 { margin: 0 0 6px; font-size: 20px; }
-  :is(.wynik, .wynik-koniec) .duze { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-  :is(.wynik, .wynik-koniec) .duze div { background: var(--bg); border-radius: 10px; padding: 10px; text-align: center; }
-  :is(.wynik, .wynik-koniec) .duze b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
-  :is(.wynik, .wynik-koniec) .duze span { font-size: 13px; color: var(--muted); }
-  :is(.wynik, .wynik-koniec) table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  :is(.wynik, .wynik-koniec) th, :is(.wynik, .wynik-koniec) td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-  :is(.wynik, .wynik-koniec) th:first-child, :is(.wynik, .wynik-koniec) td:first-child { text-align: left; }
-  :is(.wynik, .wynik-koniec) th { color: var(--muted); font-weight: 600; font-size: 13px; }
-  body.start .stats, body.start .bar, body.start details.topics, body.start #reset, body.start .hint, body.start #wynik { display: none; }
-  .wynik .stopka { display: flex; justify-content: flex-end; margin-top: 12px; }
-
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 16px 0 8px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-  .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: 13px; color: var(--muted); }
-  .stat.wynikBtn { text-align: left; color: var(--ink); border: 1.5px solid var(--accent); background: var(--accent-bg); }
-  .stat.wynikBtn:hover { transform: translateY(-1px); }
-  .stat.wynikBtn span { color: var(--accent); font-weight: 600; }
-  .stat.wynikBtn.on { background: var(--accent); } .stat.wynikBtn.on span { color: var(--bg); }
-  .stat.ok b { color: var(--ok); } .stat.warn b { color: var(--warn); }
-  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
-  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
-
-  details.topics { margin-bottom: 14px; }
-  details.topics summary { cursor: pointer; color: var(--muted); font-size: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chip { border: 1px solid var(--line); background: var(--card); color: var(--muted);
-          padding: 4px 10px; border-radius: 99px; font-size: 13px; }
-  .chip.on { border-color: var(--accent); color: var(--ink); background: var(--accent-bg); }
-
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .meta > span { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .tag { padding: 2px 8px; border-radius: 99px; background: var(--bg); }
-  .tag.retry { background: var(--warn-bg); color: var(--warn); }
-  .tag.test { background: var(--accent-bg); color: var(--accent); }
-  .tag.pres { background: var(--pres-bg); color: var(--pres); }
-  .tag.wlasne { background: var(--warn-bg); color: var(--warn); }
-  .licznik { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; display: inline-grid; place-items: center;
-             border: 1.5px solid var(--muted); color: var(--ink); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .q { font-size: 19px; font-weight: 600; margin: 4px 0 16px; }
-  .opts { display: grid; gap: 8px; }
-  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%;
-         border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-         padding: 12px 14px; border-radius: 10px; }
-  .opt:hover:not(:disabled) { border-color: var(--accent); }
-  .opt .l { flex: none; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
-            background: var(--bg); font-weight: 700; font-size: 14px; }
-  .opt:disabled { cursor: default; }
-  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
-  .opt.correct .l { background: var(--ok); color: var(--card); }
-  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
-  .opt.wrong .l { background: var(--bad); color: var(--card); }
-  .opt.dim { opacity: .55; }
-
-  .feedback { margin-top: 16px; border-radius: 10px; padding: 14px 16px; display: none; }
-  .feedback.show { display: block; }
-  .feedback.ok { background: var(--ok-bg); }
-  .feedback.bad { background: var(--bad-bg); }
-  .feedback h3 { margin: 0 0 6px; font-size: 16px; }
-  .feedback.ok h3 { color: var(--ok); } .feedback.bad h3 { color: var(--bad); }
-  .feedback p { margin: 0; }
-  .next { margin-top: 14px; display: none; justify-content: flex-end; }
-  .next.show { display: flex; }
-  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
-  .done { text-align: center; padding: 30px 10px; }
-  .wynik-koniec table { margin-bottom: 14px; }
-  .done h2 { margin-top: 0; }
-  @media (max-width: 620px) { .stats { grid-template-columns: repeat(3, 1fr); } .q { font-size: 17px; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BumaCompany – altany, wiaty, domki szkieletowe i więźby z drewna</title>
+<meta name="description" content="Budujemy altany, wiaty, tarasy, pergole, domki szkieletowe i więźby dachowe. Ustaw wymiary w konfiguratorze 3D i wyślij zapytanie.">
+<!-- Usuń poniższą linię po uruchomieniu strony na docelowej domenie -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9db9cd">
+<meta property="og:title" content="BumaCompany – konstrukcje drewniane">
+<meta property="og:description" content="Zobacz, jak ze stosu belek powstaje altana, i zaprojektuj swoją w 3D.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/ikona.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="assets/app.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <nav class="tabs ex-row" id="tabsEx"></nav>
-  <details class="inne" id="inne">
-    <summary><span>📚 Pozostałe testy</span> <small id="inneAkt"></small></summary>
-    <nav class="tabs" id="tabs"></nav>
-  </details>
-  <header>
-    <h1 id="tytul">Testy</h1>
-    <button class="btn danger" id="reset">Zresetuj test</button>
-  </header>
-
-  <div class="stats">
-    <div class="stat ok"><b id="sDone">0</b><span>opanowane</span></div>
-    <div class="stat warn"><b id="sRetry">0</b><span>do powtórki</span></div>
-    <div class="stat"><b id="sNew">0</b><span>jeszcze nie było</span></div>
-    <div class="stat"><b id="sAcc">–</b><span>skuteczność</span></div>
-    <div class="stat"><b id="sCzas">0:00</b><span>czas</span></div>
-    <button class="stat wynikBtn" id="pokazWynik" title="Podgląd wyniku w trakcie testu"><b>📊</b><span id="pokazWynikTxt">pokaż wynik</span></button>
+<a class="skok" href="#budujemy">Przejdź do oferty</a>
+<header class="gora" id="gora">
+  <a class="znak" href="#film" data-firma="nazwa">BumaCompany</a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Główne">
+    <a href="#budujemy">Co budujemy</a><a href="#zlacza">Złącza</a><a href="#praca">Jak pracujemy</a><a href="#realizacje" data-tylko="realizacje" hidden>Realizacje</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+<main>
+<section class="film" id="film" aria-label="Budowa altany krok po kroku">
+  <div class="kadr">
+    <canvas id="scena" aria-hidden="true"></canvas>
+    <div class="sceny">
+      <article class="s s0" data-od="-1" data-do=".095">
+        <h1 data-t="film.0.tytul">Stawiamy z drewna</h1>
+        <p data-t="film.0.tekst">Altany, wiaty, tarasy, domki i więźby. Przewijaj, a z tych stosów belek powstanie altana.</p>
+        <div class="akcje"><button class="deska" id="graj" type="button">Odtwórz budowę</button><a class="link" href="#budujemy">Zaprojektuj swoją</a></div>
+      </article>
+      <article class="s" data-od=".125" data-do=".255"><h2 data-t="film.1.tytul">Słupy stoją na stali, nie w ziemi</h2><p data-t="film.1.tekst">Każdy słup opiera się na metalowej stopie nad betonem. Spód drewna wysycha po deszczu, zamiast gnić.</p></article>
+      <article class="s" data-od=".28" data-do=".425"><h2 data-t="film.2.tytul">Miecze trzymają kąt prosty</h2><p data-t="film.2.tekst">Ukośne belki między słupem a płatwią. Bez nich rama kołysałaby się przy każdym mocniejszym wietrze.</p></article>
+      <article class="s" data-od=".45" data-do=".56"><h2 data-t="film.3.tytul">Krokwie rysują dach</h2><p data-t="film.3.tekst">Spotykają się parami w kalenicy. Od ich rozstawu i przekroju zależy, ile śniegu dach uniesie.</p></article>
+      <article class="s" data-od=".585" data-do=".705"><h2 data-t="film.4.tytul">Deski, potem gont</h2><p data-t="film.4.tekst">Rząd po rzędzie od okapu w górę. Każdy następny zachodzi na poprzedni, więc woda ma tylko jedną drogę.</p></article>
+      <article class="s" data-od=".73" data-do=".84"><h2 data-t="film.5.tytul">Podłoga, balustrada, stół</h2><p data-t="film.5.tekst">Między deskami zostają szczeliny. Drewno pracuje przez cały rok i musi mieć na to miejsce.</p></article>
+      <article class="s" data-od=".885" data-do="2"><h2 data-t="film.6.tytul">Można siadać</h2><p data-t="film.6.tekst">Na filmie mija jeden dzień. Prawdziwa budowa trwa dłużej, a termin ustalamy przed startem.</p><div class="akcje"><a class="deska" href="#budujemy">Zaprojektuj swoją</a></div></article>
+    </div>
+    <div class="miarka" id="miarka" aria-hidden="true"><b id="zegar">5:40</b><div class="skala"><i id="wsk"></i></div></div>
   </div>
-  <div class="bar"><div id="bar"></div></div>
+</section>
 
-  <details class="topics">
-    <summary>Zakres tematów (kliknij, żeby wybrać)</summary>
-    <div class="chips" id="chips"></div>
-  </details>
+<section class="budujemy" id="budujemy">
+  <div class="tyt"><h2 data-t="oferta.tytul">Co budujemy</h2><p data-t="oferta.tekst">Wybierz konstrukcję, ustaw wymiary i obróć ją palcem lub myszą. Model składa się z tych samych belek, które potem trzeba przyciąć.</p></div>
+  <div class="warsztat">
+    <div class="typy" role="group" aria-label="Rodzaj konstrukcji">
+      <button type="button" data-typ="altana" aria-pressed="true">Altana</button>
+      <button type="button" data-typ="wiata" aria-pressed="false">Wiata</button>
+      <button type="button" data-typ="pergola" aria-pressed="false">Taras z pergolą</button>
+      <button type="button" data-typ="domek" aria-pressed="false">Domek szkieletowy</button>
+      <button type="button" data-typ="wiezba" aria-pressed="false">Więźba dachowa</button>
+      <a href="#kontakt" id="inne">Coś innego</a>
+    </div>
+    <div class="podglad"><canvas id="model" role="img" aria-label="Model 3D wybranej konstrukcji"></canvas></div>
+    <form class="ustaw" id="ustaw" onsubmit="return false">
+      <p class="opis" id="opis" aria-live="polite"></p>
+      <label>Długość <output id="oL"></output><input type="range" id="L" step=".1"></label>
+      <label>Szerokość <output id="oW"></output><input type="range" id="W" step=".1"></label>
+      <label>Wysokość do okapu <output id="oH"></output><input type="range" id="H" step=".05"></label>
+      <div class="przel"><label><input type="checkbox" id="dach" checked> <span id="nDach">Pokrycie dachu</span></label><label id="lPod"><input type="checkbox" id="podloga" checked> Podłoga z desek</label></div>
+      <fieldset class="kolory"><legend>Wykończenie drewna</legend>
+        <label><input type="radio" name="kolor" value="swierk" checked><i style="background:#e9b877"></i>Naturalne</label>
+        <label><input type="radio" name="kolor" value="miod"><i style="background:#c98540"></i>Miód</label>
+        <label><input type="radio" name="kolor" value="orzech"><i style="background:#7d5133"></i>Orzech</label>
+        <label><input type="radio" name="kolor" value="grafit"><i style="background:#5b5f61"></i>Grafit</label>
+      </fieldset>
+      <dl class="wynik"><div><dt>Powierzchnia</dt><dd id="wP"></dd></div><div><dt>Drewno</dt><dd id="wV"></dd></div><div><dt>Elementy</dt><dd id="wN"></dd></div></dl>
+      <button class="deska" type="button" id="wyslijProjekt">Zapytaj o ten projekt</button>
+      <p class="drobne">Ilości liczone z modelu, orientacyjnie. Przekroje do budowy dobieramy po obliczeniach.</p>
+    </form>
+  </div>
+</section>
 
-  <div class="card wynik" id="wynik" hidden></div>
-  <div class="card" id="card">Ładowanie pytań…</div>
-  <div class="hint">Skróty: 1–4 lub A–D – odpowiedź, Enter – następne pytanie</div>
-</div>
+<section class="zlacza" id="zlacza">
+  <div class="tyt"><h2 data-t="zlacza.tytul">Tak łączy się belki</h2><p data-t="zlacza.tekst">Złącze ciesielskie przenosi siłę drewnem o drewno. Rozsuń je i zobacz, co chowa się w środku.</p></div>
+  <canvas id="zlacze" role="img" aria-label="Model 3D złącza ciesielskiego"></canvas>
+  <div class="zl-panel">
+    <div class="zl-typy" role="group" aria-label="Rodzaj złącza">
+      <button type="button" data-zl="czop" aria-pressed="true">Czop i gniazdo</button>
+      <button type="button" data-zl="ogon" aria-pressed="false">Jaskółczy ogon</button>
+      <button type="button" data-zl="zamek" aria-pressed="false">Nakładka krzyżowa</button>
+    </div>
+    <p id="zlOpis" aria-live="polite"></p>
+    <label class="rozsun">Rozsuń złącze<input type="range" id="roz" min="0" max="100" value="100"></label>
+  </div>
+</section>
 
-<script src="app.js?v=8"></script>
+<section class="praca" id="praca">
+  <div class="tyt"><h2 data-t="praca.tytul">Od telefonu do odbioru</h2></div>
+  <ol>
+    <li><h3 data-t="praca.1.tytul">Rozmowa</h3><p data-t="praca.1.tekst">Mówisz, co ma stanąć, gdzie i po co. Projekt z konfiguratora albo szkic na kartce w zupełności wystarczy.</p></li>
+    <li><h3 data-t="praca.2.tytul">Pomiar na miejscu</h3><p data-t="praca.2.tekst">Sprawdzamy grunt, spadki, dojazd i odległość od granicy działki.</p></li>
+    <li><h3 data-t="praca.3.tytul">Projekt i wycena</h3><p data-t="praca.3.tekst">Dostajesz rysunek, listę materiału, cenę i termin. Dopiero wtedy decydujesz.</p></li>
+    <li><h3 data-t="praca.4.tytul">Cięcie i impregnacja</h3><p data-t="praca.4.tekst">Belki docinamy i zabezpieczamy przed montażem, także na końcach i w złączach.</p></li>
+    <li><h3 data-t="praca.5.tytul">Montaż i odbiór</h3><p data-t="praca.5.tekst">Stawiamy konstrukcję, sprzątamy i przechodzimy ją razem z Tobą, zanim uznamy pracę za skończoną.</p></li>
+  </ol>
+</section>
+
+<section class="realizacje" id="realizacje" data-tylko="realizacje" hidden>
+  <div class="tyt"><h2>Realizacje</h2></div><div class="galeria" id="galeria"></div>
+</section>
+<dialog id="lupa"><button type="button" class="link" data-zamknij>Zamknij</button><img alt=""><p></p></dialog>
+
+<section class="pytania" id="pytania">
+  <div class="tyt"><h2 data-t="pytania.tytul">Zanim zadzwonisz</h2></div>
+  <div id="faq"><details><summary>Czy na altanę potrzebuję pozwolenia?</summary><p>To zależy od powierzchni, wysokości i miejsca na działce, a przepisy się zmieniają. Przed budową sprawdź to w starostwie lub urzędzie miasta. Potrzebne wymiary i rysunek dostaniesz od nas.</p></details>
+<details><summary>Jakie drewno wybrać?</summary><p>Na konstrukcje zwykle świerk lub sosnę, najlepiej suszone komorowo i strugane. Modrzew jest trwalszy na deszczu i droższy, dlatego często trafia tylko na taras i elewację.</p></details>
+<details><summary>Czy drewno trzeba potem malować?</summary><p>Tak, odsłonięte powierzchnie co kilka lat wymagają odświeżenia. Jak często, zależy od słońca, deszczu i rodzaju powłoki. Niezabezpieczone drewno szarzeje, a miejsca, w których stoi woda, zaczynają gnić.</p></details>
+<details><summary>Kiedy najlepiej zacząć?</summary><p>Rozmowę i projekt można zrobić o każdej porze roku. Fundamentów nie wylewa się w zmarznięty grunt, więc termin montażu ustala się pod pogodę.</p></details>
+<details><summary>Co muszę przygotować?</summary><p>Dojazd dla samochodu z materiałem, dostęp do prądu i miejsce na stos drewna. Resztę omówimy przy pomiarze.</p></details></div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="kon-l">
+    <h2 data-t="kontakt.tytul">Opowiedz, co ma stanąć</h2>
+    <p data-t="kontakt.tekst">Im więcej wiemy o miejscu i wymiarach, tym konkretniej odpowiemy.</p>
+    <address id="adres"></address>
+  </div>
+  <form id="formularz" action="api/kontakt.php" method="post" novalidate>
+    <div class="projekt" id="projekt" hidden><p></p><button type="button" class="link" id="usunProjekt">Usuń projekt</button></div>
+    <input type="hidden" name="projekt" id="projektPole">
+    <label>Imię i nazwisko<input name="imie" autocomplete="name" required maxlength="80"></label>
+    <div class="dwa"><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="120"></label><label>Telefon (niewymagany)<input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label></div>
+    <label>Miejscowość budowy<input name="miejsce" maxlength="100" autocomplete="address-level2"></label>
+    <label>Wiadomość<textarea name="wiadomosc" rows="5" required maxlength="4000"></textarea></label>
+    <label class="miod" aria-hidden="true">Strona www<input name="strona" tabindex="-1" autocomplete="off"></label>
+    <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>Zapoznałem się z <a href="polityka-prywatnosci.html">polityką prywatności</a> i chcę dostać odpowiedź na zapytanie.</span></label>
+    <button class="deska" type="submit">Wyślij zapytanie</button>
+    <p class="stan" id="stan" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span data-firma="nazwa">BumaCompany</span><span id="stopDane"></span><nav aria-label="Stopka"><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="panel/klient.php">Panel klienta</a><a href="panel/">Logowanie</a></nav></footer>
 </body>
 </html>
