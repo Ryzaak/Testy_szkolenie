@@ -87,3 +87,4 @@ footer{background:#0f1c2d;color:#c6d3dc;border-top:1px solid #2c4058;padding:1.8
 .pytania,.kontakt{grid-template-columns:minmax(0,1fr)}.pytania .tyt{margin:0}.dwa{grid-template-columns:1fr}footer nav{margin-left:0;width:100%}}
 @media(max-height:480px) and (orientation:landscape){.s{top:3.6rem;width:46vw;right:auto}.s h1{font-size:2.6rem}.s h2{font-size:1.6rem}.s p{font-size:.95rem;margin-top:.5rem}.akcje{margin-top:.6rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.bez3d .s0,html:not(.js) .s0{min-height:92vh;padding-top:6rem;background:url(img/film-start.jpg) 70% bottom/cover}
